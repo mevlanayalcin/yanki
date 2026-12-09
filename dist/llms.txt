@@ -9,7 +9,7 @@ The business was registered in November 2023, and mevlanayalcin.com.tr has been 
 
 ## Platform & Open-Source Engine
 - **Yankı Cloud Gateway (In Active Development · Private Preview)**: Managed model-agnostic verification proxy, immutable citation audit logs, and policy console. Interactive public execution is disabled during private preview; curated production traces and early-access registration are available on `/work/yanki/`.
-- **Yankı Core Engine (`yanki` v0.2.0, MIT License)**: Dependency-free Python 3.11+ package (`src/yanki/`) providing index-preserving Turkish `İ/ı` Unicode offset mapping (`yanki.normalize`), single- & multi-source RAG citation verification (`verify_quote_grounding`, `verify_multi_source_citations`), pre-inference safety short-circuits (`yanki.guardrails`), `<think>`-aware strict JSON validation (`yanki.schema`), and unified `vLLM`/`SGLang`/OpenAI-compatible GPU benchmark harness (`24/24` passing in GitHub Actions CI).
+- **Yankı Core Engine (`yanki` v0.3.0, MIT License)**: Dependency-free Python 3.11+ package (`src/yanki/`) providing index-preserving Turkish `İ/ı` Unicode offset mapping (`yanki.normalize`), single- & multi-source RAG citation verification (`verify_quote_grounding`, `verify_cited_claims`), pre-inference safety short-circuits (`yanki.guardrails`), `<think>`-aware strict JSON validation (`yanki.schema`), and unified `vLLM`/`SGLang`/OpenAI-compatible GPU benchmark harness (`24/24` passing in GitHub Actions CI).
 - **Repository**: https://github.com/mevlanayalcin/yanki
 - **Product & Trace Examples**: https://mevlanayalcin.com.tr/work/yanki/
 

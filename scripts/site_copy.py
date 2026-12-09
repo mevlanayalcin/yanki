@@ -4,6 +4,10 @@ All values are vendor-neutral plain text. Business registration, domain ownershi
 and product engineering milestones are kept factually accurate and separate.
 """
 
+from _version import read_version
+
+SURUM = read_version()
+
 COPY = {
     "en": {
         "meta": {
@@ -28,7 +32,7 @@ COPY = {
             "body": "We engineer Yankı—a model-agnostic verification layer for exact multilingual quote-grounding, multi-source RAG citation provenance, and pre-inference safety—alongside independent AI architecture and inference auditing.",
             "primary": "Explore Yankı & trace examples",
             "secondary": "How verification works",
-            "note": "Founded and led by Mevlana Yalçın · Core v0.2.0 (MIT) + Cloud Gateway in development · Ankara, Türkiye.",
+            "note": f"Founded and led by Mevlana Yalçın · Core v{SURUM} (MIT) + Cloud Gateway in development · Ankara, Türkiye.",
             "metrics": [
                 {"value": "100%", "label": "24/24 TR·EN adversarial benchmark"},
                 {"value": "< 0.3 ms", "label": "Deterministic verification latency"},
@@ -84,9 +88,9 @@ COPY = {
                 },
                 {
                     "slug": "yanki-engine",
-                    "name": "yanki 0.2.0 Core",
+                    "name": f"yanki {SURUM} Core",
                     "category": "Open-source Python SDK & CLI · MIT",
-                    "status": "v0.2.0 · 24/24 CI passing",
+                    "status": f"v{SURUM} · 24/24 CI passing",
                     "title": "Zero-dependency multilingual verification & GPU eval suite.",
                     "body": "Index-preserving Turkish İ/ı & Unicode offset mapping, multi-document RAG citation verification, <think>-aware strict JSON contracts, and Slurm/Apptainer multi-GPU benchmark recipes.",
                     "cta": "Explore architecture & benchmarks",
@@ -145,7 +149,7 @@ COPY = {
                 {"label": "Headquarters", "value": "Ankara, Türkiye"},
                 {"label": "Founder & principal engineer", "value": "Mevlana Yalçın"},
                 {"label": "Core focus", "value": "LLM output verification, RAG grounding & inference systems"},
-                {"label": "Platform status", "value": "Yankı Core v0.2.0 (MIT) · Cloud in private preview"},
+                {"label": "Platform status", "value": f"Yankı Core v{SURUM} (MIT) · Cloud in private preview"},
             ],
             "legal": "Mevlana Yalçın operates this independent software engineering and AI consulting practice. Commercial scopes and private-preview partnerships are handled directly by the founder.",
             "dates": "The business was registered in November 2023, and mevlanayalcin.com.tr has been held since September 2023. Engineering on the Yankı verification platform began in October 2026.",
@@ -197,12 +201,12 @@ COPY = {
             ],
         },
         "yanki": {
-            "eyebrow": "Yankı Verification Platform · v0.2.0 Core (MIT) + Cloud Preview",
+            "eyebrow": f"Yankı Verification Platform · v{SURUM} Core (MIT) + Cloud Preview",
             "title": "Deterministic quote-grounding & RAG verification.",
             "body": "Yankı verifies every quoted claim, character span and schema contract produced by a language model before it reaches an end user—solving Turkish and multilingual Unicode offset drift, cross-chunk RAG fabrication, and pre-inference safety.",
             "status": "In active development · Private preview",
             "dev_banner_title": "Hosted Cloud Gateway is currently in active development",
-            "dev_banner_body": "Interactive browser prompt execution is intentionally disabled while we finalize multi-tenant policy streaming and audit storage with early design partners. Explore real deterministic engine traces below, deploy the open-source Python core (`yanki 0.2.0`, MIT) locally, or request private preview access.",
+            "dev_banner_body": f"Interactive browser prompt execution is intentionally disabled while we finalize multi-tenant policy streaming and audit storage with early design partners. Explore real deterministic engine traces below, deploy the open-source Python core (`yanki {SURUM}`, MIT) locally, or request private preview access.",
             "pipeline_stages": [
                 {"step": "Stage 01", "name": "Pre-inference gate", "meta": "0.04 ms · 0 tokens", "desc": "Diacritic-normalized TR/EN safety & policy rules short-circuit high-risk inputs before any model call."},
                 {"step": "Stage 02", "name": "Model runtime", "meta": "vLLM · SGLang · API", "desc": "Vendor-neutral generation over open-weight GPU clusters or commercial JSON-mode endpoints."},
@@ -232,7 +236,7 @@ COPY = {
                     "badge": "UNGROUNDED STRIPPED · 0.21 ms",
                     "badge_tone": "warn",
                     "scenario": "Multi-Document Enterprise SLA Synthesis (Cross-Chunk Fabrication)",
-                    "summary": "Models frequently merge clauses from two separate retrieved documents into a single plausible-sounding fabricated quote. `verify_multi_source_citations` detects the non-contiguous stitch and strips the quote before delivery.",
+                    "summary": "Models frequently merge clauses from two separate retrieved documents into a single plausible-sounding fabricated quote. `verify_cited_claims` detects the non-contiguous stitch and strips the quote before delivery.",
                     "input_label": "Retrieved chunks (sla_v4 + postmortem_v2)",
                     "input_code": 'chunks = {\n  "sla_v4": "Enterprise incidents receive a 15-minute triage response.",\n  "postmortem_v2": "Root-cause reports are delivered within five business days."\n}',
                     "draft_label": "Unverified model draft (stitched hallucinated quote)",
@@ -285,13 +289,13 @@ COPY = {
         },
         "yanki_engine": {
             "eyebrow": "Open-source core · Available today (MIT)",
-            "title": "Inside the yanki 0.2.0 Python package.",
+            "title": f"Inside the yanki {SURUM} Python package.",
             "body": "While the hosted multi-tenant console is in development, the complete deterministic verification engine ships today as a clean, dependency-free Python 3.11+ library (`src/yanki/`) with full unit tests and GPU cluster recipes.",
             "modules": [
                 {"num": "01", "name": "yanki.normalize", "title": "Index-preserving Unicode folding",
                  "body": "1-to-1 codepoint folding for Turkish `İ/ı` and diacritics (`ğ, ü, ş, ö, ç`) with explicit source offset arrays so normalized substring hits slice cleanly into raw documents."},
                 {"num": "02", "name": "yanki.grounding", "title": "Single- & multi-source RAG citation audit",
-                 "body": "`verify_quote_grounding` and `verify_multi_source_citations` validate every model quote against retrieved chunk IDs, returning `[start_char, end_char)` provenance or stripping hallucinations."},
+                 "body": "`verify_quote_grounding` and `verify_cited_claims` validate every model quote against retrieved chunk IDs, returning `[start_char, end_char)` provenance or stripping hallucinations."},
                 {"num": "03", "name": "yanki.guardrails & schema", "title": "Pre-inference safety & <think>-aware JSON",
                  "body": "Deterministic sub-millisecond safety short-circuit before LLM invocation, paired with strict typed JSON extraction that strips reasoning `<think>...</think>` traces safely."},
                 {"num": "04", "name": "yanki.providers & hpc/", "title": "vLLM, SGLang, OpenAI-compatible & Slurm",
@@ -300,7 +304,7 @@ COPY = {
             "bench_eyebrow": "Reproducible benchmark suite",
             "bench_title": "24/24 deterministic test cases across Turkish & English.",
             "bench_body": "Executed automatically on every commit in GitHub Actions CI across Python 3.11 and 3.12 (`python -m yanki.eval --offline --strict-thresholds`).",
-            "bench_caption": "Yankı v0.2.0 verification benchmark metrics (benchmarks/grounding_suite_tr_en.jsonl)",
+            "bench_caption": f"Yankı v{SURUM} verification benchmark metrics (benchmarks/grounding_suite_tr_en.jsonl)",
             "bench_headers": ["Verification dimension", "Adversarial test coverage", "Target threshold", "Measured result"],
             "bench_rows": [
                 ["Turkish İ/ı & diacritic span provenance", "Uppercase İ/I shifts, ASCII-typed Turkish, whitespace folding", "100.0%", "100.0% (Pass)"],
@@ -447,7 +451,7 @@ COPY = {
             "body": "Modelden bağımsız çok dilli alıntı doğrulama (quote-grounding), çok kaynaklı RAG kaynak kanıtı ve çıkarım öncesi güvenlik katmanı Yankı'yı geliştiriyor; mühendislik ekiplerine bağımsız AI mimarisi ve çıkarım denetimi sunuyoruz.",
             "primary": "Yankı’yı ve örnek izleri inceleyin",
             "secondary": "Doğrulama nasıl çalışır?",
-            "note": "Mevlana Yalçın tarafından kuruldu · Çekirdek v0.2.0 (MIT) + Bulut Geçidi yapım aşamasında · Ankara.",
+            "note": f"Mevlana Yalçın tarafından kuruldu · Çekirdek v{SURUM} (MIT) + Bulut Geçidi yapım aşamasında · Ankara.",
             "metrics": [
                 {"value": "%100", "label": "24/24 TR·EN zorlayıcı doğrulama testi"},
                 {"value": "< 0,3 ms", "label": "Deterministik doğrulama gecikmesi"},
@@ -503,9 +507,9 @@ COPY = {
                 },
                 {
                     "slug": "yanki-engine",
-                    "name": "yanki 0.2.0 Çekirdek",
+                    "name": f"yanki {SURUM} Çekirdek",
                     "category": "Açık kaynak Python SDK ve CLI · MIT",
-                    "status": "v0.2.0 · 24/24 CI geçti",
+                    "status": f"v{SURUM} · 24/24 CI geçti",
                     "title": "Bağımlılıksız çok dilli doğrulama ve GPU kıyaslama paketi.",
                     "body": "İndis koruyan Türkçe İ/ı ve Unicode ofset eşleme, çok belgeli RAG atıf denetimi, <think> ayıklayan katı JSON sözleşmeleri ve Slurm/Apptainer çoklu GPU kıyaslama betikleri.",
                     "cta": "Mimariyi ve kıyaslamaları açın",
@@ -564,7 +568,7 @@ COPY = {
                 {"label": "Merkez", "value": "Ankara, Türkiye"},
                 {"label": "Kurucu ve başmühendis", "value": "Mevlana Yalçın"},
                 {"label": "Odak alanı", "value": "LLM çıktı doğrulama, RAG grounding ve çıkarım sistemleri"},
-                {"label": "Platform durumu", "value": "Yankı Çekirdek v0.2.0 (MIT) · Bulut özel önizlemede"},
+                {"label": "Platform durumu", "value": f"Yankı Çekirdek v{SURUM} (MIT) · Bulut özel önizlemede"},
             ],
             "legal": "Mevlana Yalçın bu bağımsız yazılım mühendisliği ve AI danışmanlığı işletmesini yürütür. Ticari kapsamlar ve özel önizleme iş birlikleri doğrudan kurucu tarafından yönetilir.",
             "dates": "İşletme Kasım 2023'te tescil edilmiştir; mevlanayalcin.com.tr alan adı Eylül 2023'ten beri kurucuya aittir. Yankı doğrulama platformunun mühendislik çalışmaları Ekim 2026'da başlamıştır.",
@@ -616,12 +620,12 @@ COPY = {
             ],
         },
         "yanki": {
-            "eyebrow": "Yankı Doğrulama Platformu · v0.2.0 Çekirdek (MIT) + Bulut Önizleme",
+            "eyebrow": f"Yankı Doğrulama Platformu · v{SURUM} Çekirdek (MIT) + Bulut Önizleme",
             "title": "Deterministik alıntı kanıtı ve RAG doğrulama motoru.",
             "body": "Yankı; bir dil modelinin ürettiği her alıntıyı, karakter aralığını ve şema sözleşmesini son kullanıcıya ulaşmadan önce doğrular—Türkçe ve çok dilli Unicode ofset kaymalarını, belgeler arası uydurma RAG atıflarını ve çıkarım öncesi güvenlik açıklarını kod katmanında çözer.",
             "status": "Yapım aşamasında · Özel önizleme",
             "dev_banner_title": "Yönetilen Bulut Geçidi şu anda yapım aşamasındadır",
-            "dev_banner_body": "Çok kiracılı politika akışı ve denetim kayıt konsolu tasarım ortaklarıyla geliştirildiği için tarayıcı üzerinden canlı istem (prompt) çalıştırma özelliği kapalıdır. Aşağıda gerçek deterministik motor izlerini (trace) etkileşimli olarak inceleyebilir, açık kaynak Python çekirdeğini (`yanki 0.2.0`, MIT) kendi ortamınızda çalıştırabilir veya özel önizleme sırasına katılabilirsiniz.",
+            "dev_banner_body": f"Çok kiracılı politika akışı ve denetim kayıt konsolu tasarım ortaklarıyla geliştirildiği için tarayıcı üzerinden canlı istem (prompt) çalıştırma özelliği kapalıdır. Aşağıda gerçek deterministik motor izlerini (trace) etkileşimli olarak inceleyebilir, açık kaynak Python çekirdeğini (`yanki {SURUM}`, MIT) kendi ortamınızda çalıştırabilir veya özel önizleme sırasına katılabilirsiniz.",
             "pipeline_stages": [
                 {"step": "Aşama 01", "name": "Çıkarım öncesi kapı", "meta": "0,04 ms · 0 token", "desc": "Aksan-bağımsız TR/EN güvenlik ve politika kuralları riskli girdileri model çağrılmadan durdurur."},
                 {"step": "Aşama 02", "name": "Model çalışma zamanı", "meta": "vLLM · SGLang · API", "desc": "Kendi GPU kümenizdeki açık ağırlıklı modeller veya ticari JSON uç noktalarıyla sağlayıcı-bağımsız çalışır."},
@@ -651,7 +655,7 @@ COPY = {
                     "badge": "HALÜSİNASYON SİLİNDİ · 0,21 ms",
                     "badge_tone": "warn",
                     "scenario": "Çok Belgeli Kurumsal SLA Sentezi (Parçalar Arası Uydurma Birleştirme)",
-                    "summary": "Dil modelleri sıklıkla iki ayrı belgedeki ifadeleri tek bir gerçekçi alıntı gibi birleştirir. `verify_multi_source_citations` bu parçalar arası sızıntıyı yakalar ve uydurma alıntıyı kullanıcıya ulaşmadan temizler.",
+                    "summary": "Dil modelleri sıklıkla iki ayrı belgedeki ifadeleri tek bir gerçekçi alıntı gibi birleştirir. `verify_cited_claims` bu parçalar arası sızıntıyı yakalar ve uydurma alıntıyı kullanıcıya ulaşmadan temizler.",
                     "input_label": "Getirilen belge parçaları (sla_v4 + rapor_v2)",
                     "input_code": 'chunks = {\n  "sla_v4": "Kurumsal seviye arızalara 15 dakika içinde ilk müdahale yapılır.",\n  "rapor_v2": "Kök neden analiz raporları beş iş günü içinde teslim edilir."\n}',
                     "draft_label": "Doğrulanmamış model taslağı (iki parçadan birleştirilmiş uydurma alıntı)",
@@ -704,13 +708,13 @@ COPY = {
         },
         "yanki_engine": {
             "eyebrow": "Açık kaynak çekirdek · Bugün kullanılabilir (MIT)",
-            "title": "yanki 0.2.0 Python paketinin mimarisi.",
+            "title": f"yanki {SURUM} Python paketinin mimarisi.",
             "body": "Yönetilen bulut konsolu geliştirilirken, deterministik doğrulama motorunun tamamı birim testleri ve çoklu GPU küme betikleriyle birlikte bağımlılıksız bir Python 3.11+ paketi (`src/yanki/`) olarak sunulmaktadır.",
             "modules": [
                 {"num": "01", "name": "yanki.normalize", "title": "İndis koruyan Unicode normalizasyonu",
                  "body": "Türkçe `İ/ı` ve aksanlı harfler (`ğ, ü, ş, ö, ç`) için kaynak ofset dizisini birebir koruyan katlama; normalize eşleşmeleri ham belgedeki tam karakter aralığına geri eşler."},
                 {"num": "02", "name": "yanki.grounding", "title": "Tek ve çok kaynaklı RAG atıf denetimi",
-                 "body": "`verify_quote_grounding` ve `verify_multi_source_citations`, her model alıntısını getirilen belge kimlikleriyle doğrular; `[start_char, end_char)` kanıtı döner veya halüsinasyonu siler."},
+                 "body": "`verify_quote_grounding` ve `verify_cited_claims`, her model alıntısını getirilen belge kimlikleriyle doğrular; `[start_char, end_char)` kanıtı döner veya halüsinasyonu siler."},
                 {"num": "03", "name": "yanki.guardrails & schema", "title": "Çıkarım öncesi güvenlik ve <think> JSON",
                  "body": "LLM çağrısından önce milisaniye altı deterministik güvenlik kısa-devresi ve akıl yürütme `<think>...</think>` bloklarını ayıklayan katı tipli JSON doğrulayıcısı."},
                 {"num": "04", "name": "yanki.providers & hpc/", "title": "vLLM, SGLang, OpenAI uyumlu API ve Slurm",
@@ -719,7 +723,7 @@ COPY = {
             "bench_eyebrow": "Yinelenebilir kıyaslama paketi",
             "bench_title": "Türkçe ve İngilizce 24/24 deterministik doğrulama vakası.",
             "bench_body": "Her commit'te Python 3.11 ve 3.12 üzerinde GitHub Actions CI tarafından otomatik çalıştırılır (`python -m yanki.eval --offline --strict-thresholds`).",
-            "bench_caption": "Yankı v0.2.0 doğrulama kıyaslama sonuçları (benchmarks/grounding_suite_tr_en.jsonl)",
+            "bench_caption": f"Yankı v{SURUM} doğrulama kıyaslama sonuçları (benchmarks/grounding_suite_tr_en.jsonl)",
             "bench_headers": ["Doğrulama boyutu", "Zorlayıcı test kapsamı", "Hedef eşik", "Ölçülen sonuç"],
             "bench_rows": [
                 ["Türkçe İ/ı ve aksanlı karakter ofset kanıtı", "Büyük İ/I dönüşümü, ASCII Türkçe yazım, boşluk katlama", "%100,0", "%100,0 (Geçti)"],
