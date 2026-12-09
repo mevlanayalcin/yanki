@@ -12,6 +12,10 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
 
+from _version import read_version
+
+SURUM = read_version()
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "site" / "assets"
@@ -151,7 +155,7 @@ def social_card(language):
         text(draw, "Yankı · Çok dilli RAG ve alıntı doğrulama motoru", (64, 415), 23, 500, MUTED)
         text(draw, "YANKI / ÖZEL ÖNİZLEME", (784, 67), 13, 650, LIME, .8)
         text(draw, "Karakter düzeyinde kanıt.", (784, 553), 21, 550, PAPER)
-        text(draw, "Yapım aşamasında · v0.2.0 MIT çekirdek", (784, 580), 14, 450, "#a4b199")
+        text(draw, f"Yapım aşamasında · v{SURUM} MIT çekirdek", (784, 580), 14, 450, "#a4b199")
     else:
         text(draw, "AI VERIFICATION INFRASTRUCTURE & ENGINEERING", (64, 139), 12, 650, MUTED, .9)
         text(draw, "Grounded AI.", (60, 272), 76, 600)
@@ -159,7 +163,7 @@ def social_card(language):
         text(draw, "Yankı · Multilingual RAG & quote verification", (64, 415), 24, 500, MUTED)
         text(draw, "YANKI / PRIVATE PREVIEW", (784, 67), 12, 650, LIME, .6)
         text(draw, "Character-exact provenance.", (784, 553), 19, 550, PAPER)
-        text(draw, "In active development · v0.2.0 MIT core", (784, 580), 14, 450, "#a4b199")
+        text(draw, f"In active development · v{SURUM} MIT core", (784, 580), 14, 450, "#a4b199")
     line(draw, [(64, 493), (696, 493)], "#d5d8cd")
     text(draw, "mevlanayalcin.com.tr", (64, 548), 20, 650)
     text(draw, "info@mevlanayalcin.com.tr", (64, 579), 16, 450, MUTED)

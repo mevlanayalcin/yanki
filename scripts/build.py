@@ -10,6 +10,7 @@ import shutil
 from urllib.parse import quote
 
 from site_copy import COPY
+from _version import read_version, write_worker_version
 
 KOK = Path(__file__).resolve().parent.parent
 CIKTI = KOK / 'dist'
@@ -19,6 +20,7 @@ DEPO = 'https://github.com/mevlanayalcin/yanki'
 PROFIL = 'https://github.com/mevlanayalcin'
 LINKEDIN = 'https://www.linkedin.com/in/mevlanayalcin'
 CONTENT_UPDATED = '2026-11-16'
+SURUM = read_version()
 SLUG = {
     'en': {
         'home': '/', 'services': '/services/', 'products': '/products/', 'approach': '/process/',
@@ -86,10 +88,10 @@ def product_art(lang, slug='yanki'):
         cap = '1:1 UNICODE VE ÇOK KAYNAKLI RAG KANITI' if tr else '1:1 UNICODE & MULTI-SOURCE RAG PROVENANCE'
         return (
             '<div class="product-art engine" aria-hidden="true">'
-            '<span class="artifact-label">YANKI 0.2.0 / MIT PYTHON CORE</span>'
+            f'<span class="artifact-label">YANKI {SURUM} / MIT PYTHON CORE</span>'
             '<div class="engine-preview">'
             '<div class="engine-bar"><span>src/yanki/grounding.py</span><b>24/24 CI PASS</b></div>'
-            '<code>verify_multi_source_citations(chunks, cites)</code>'
+            '<code>verify_cited_claims(chunks, cites)</code>'
             '<code>-&gt; span [0, 50) · 0.14 ms · deterministic</code>'
             f'<small>{cap}</small>'
             '</div></div>'
@@ -295,7 +297,7 @@ def yanki(lang):
     return (
         page_hero(lang, 'yanki')
         + f'<section class="wrap dev-banner-wrap"><div class="dev-banner" role="note">'
-        f'<div class="dev-banner-top"><span class="status-pill">{E(y["status"])}</span><code>yanki-core v0.2.0 · MIT</code></div>'
+        f'<div class="dev-banner-top"><span class="status-pill">{E(y["status"])}</span><code>yanki-core v{SURUM} · MIT</code></div>'
         f'<h2>{E(y["dev_banner_title"])}</h2><p>{E(y["dev_banner_body"])}</p>'
         f'<div class="actions"><a class="button" href="#early-access">{E(y["waitlist_button"])}{ARROW}</a>{link(COPY[lang]["yanki_engine"]["repo_cta"], DEPO, external=True)}</div>'
         f'</div></section>'
@@ -433,12 +435,12 @@ def structured_data(lang, page, canonical):
     if page in ('home', 'products', 'yanki'):
         graph.append({
             '@type': 'SoftwareApplication', '@id': root + '/work/yanki/#product', 'name': 'Yankı Verification Platform',
-            'softwareVersion': '0.2.0', 'url': root + SLUG[lang]['yanki'], 'applicationCategory': 'DeveloperApplication',
+            'softwareVersion': SURUM, 'url': root + SLUG[lang]['yanki'], 'applicationCategory': 'DeveloperApplication',
             'operatingSystem': 'Linux, macOS, Cloud', 'license': 'https://opensource.org/licenses/MIT',
             'codeRepository': DEPO, 'description': COPY[lang]['products']['body'], 'creator': {'@id': root + '/#founder'},
         })
         graph.append({
-            '@type': 'SoftwareSourceCode', '@id': root + '/work/yanki/#engine', 'name': 'yanki', 'version': '0.2.0',
+            '@type': 'SoftwareSourceCode', '@id': root + '/work/yanki/#engine', 'name': 'yanki', 'version': SURUM,
             'codeRepository': DEPO, 'license': 'https://opensource.org/licenses/MIT', 'programmingLanguage': ['Python'],
             'author': {'@id': root + '/#founder'}, 'description': COPY[lang]['yanki_engine']['body'],
         })
@@ -517,6 +519,7 @@ def shell(lang, page, version):
 
 
 def main():
+    write_worker_version()
     assets = KOK / 'site' / 'assets'
     fingerprint = hashlib.sha256(b''.join(p.read_bytes() for p in sorted(assets.iterdir()) if p.is_file())).hexdigest()[:10]
     if CIKTI.exists():
@@ -545,7 +548,7 @@ def main():
         + COPY['en']['company']['dates']
         + '\n\n## Platform & Open-Source Engine\n'
         '- **Yankı Cloud Gateway (In Active Development · Private Preview)**: Managed model-agnostic verification proxy, immutable citation audit logs, and policy console. Interactive public execution is disabled during private preview; curated production traces and early-access registration are available on `/work/yanki/`.\n'
-        '- **Yankı Core Engine (`yanki` v0.2.0, MIT License)**: Dependency-free Python 3.11+ package (`src/yanki/`) providing index-preserving Turkish `İ/ı` Unicode offset mapping (`yanki.normalize`), single- & multi-source RAG citation verification (`verify_quote_grounding`, `verify_multi_source_citations`), pre-inference safety short-circuits (`yanki.guardrails`), `<think>`-aware strict JSON validation (`yanki.schema`), and unified `vLLM`/`SGLang`/OpenAI-compatible GPU benchmark harness (`24/24` passing in GitHub Actions CI).\n'
+        f'- **Yankı Core Engine (`yanki` v{SURUM}, MIT License)**: Dependency-free Python 3.11+ package (`src/yanki/`) providing index-preserving Turkish `İ/ı` Unicode offset mapping (`yanki.normalize`), single- & multi-source RAG citation verification (`verify_quote_grounding`, `verify_cited_claims`), pre-inference safety short-circuits (`yanki.guardrails`), `<think>`-aware strict JSON validation (`yanki.schema`), and unified `vLLM`/`SGLang`/OpenAI-compatible GPU benchmark harness (`24/24` passing in GitHub Actions CI).\n'
         f'- **Repository**: {DEPO}\n'
         f'- **Product & Trace Examples**: https://{DOMAIN}/work/yanki/\n\n## Pages\n'
     )

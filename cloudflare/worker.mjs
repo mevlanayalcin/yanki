@@ -6,6 +6,8 @@
  * genel kullanıma kapalıdır (503 private_preview).
  */
 
+import { ENGINE_VERSION } from "./version.generated.mjs";
+
 const LANGS = ["tr", "en"];
 const SINIR = 6; // IP basina pencere
 const PENCERE = 60; // saniye
@@ -161,7 +163,7 @@ export default {
       return json({
         ok: true,
         service: "yanki-verification-platform",
-        engineVersion: "0.2.0",
+        engineVersion: ENGINE_VERSION,
         stage: "private_preview",
         publicSandboxEnabled: false,
       });
